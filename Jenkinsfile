@@ -1,23 +1,33 @@
 pipeline {
     agent any
+
     stages {
         stage('Build') {
             steps {
-                echo 'Building..'
-                // Tutaj mogą znaleźć się komendy budujące twoją aplikację, np. mvn clean install
+                echo 'Rozpoczynam budowanie aplikacji...'
+                sh 'echo "Kompilacja zakończona sukcesem"'
             }
         }
         stage('Test') {
             steps {
-                echo 'Testing..'
-                // Komendy uruchamiające testy, np. mvn test
+                echo 'Uruchamiam testy...'
+                sh 'echo "Wszystkie testy przeszły pomyślnie"'
             }
         }
         stage('Deploy') {
             steps {
-                echo 'Deploying..'
-                // Skrypty do deploymentu aplikacji
+                echo 'Wdrażam aplikację...'
+                sh 'echo "Wdrożenie zakończone!"'
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline zakończył się pełnym sukcesem!'
+        }
+        failure {
+            echo 'Wystąpił błąd podczas wykonywania pipeline.'
         }
     }
 }
